@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mostafa86-github-io",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "_site"
+  },
+  "upload_source_maps": false,
+  "routes": [
+  {
+    "pattern": "ppcbit.com",
+    "custom_domain": true,
+  },
+],
+}
