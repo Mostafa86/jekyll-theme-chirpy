@@ -1,6 +1,7 @@
 import babel from '@rollup/plugin-babel';
 import terser from '@rollup/plugin-terser';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
 import fs from 'fs';
 import pkg from './package.json';
 
@@ -83,5 +84,16 @@ export default [
   build('theme', { outputName: 'Theme' }),
   build('chart'),
   build('app', { src: SRC_PWA, jekyll: true }),
-  build('sw', { src: SRC_PWA, jekyll: true })
+  build('sw', { src: SRC_PWA, jekyll: true }),
+  {
+  input: `${SRC_DEFAULT}/chart.js`,
+  output: {
+    file: `${DIST}/chart.min.js`,
+    format: 'cjs'
+  },
+  plugins: [
+    nodeResolve(),
+    commonjs()
+  ]
+}
 ];
