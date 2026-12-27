@@ -13,14 +13,21 @@
         window.document.querySelectorAll("#chart-rpc > div[data-theme-mode]").forEach(function (node) {
             node.classList.toggle("hidden");
         });
-        
+
     };
 
     function init() {
         var theme = window.document.documentElement.dataset.bsTheme;
         window.addEventListener("DOMContentLoaded", (event) => {
-            window.document.querySelector(`#chart-cvr > div[data-theme-mode=${theme}]`).classList.toggle("hidden");
-            window.document.querySelector(`#chart-rpc > div[data-theme-mode=${theme}]`).classList.toggle("hidden");
+            var cvr = window.document.querySelector(`#chart-cvr > div[data-theme-mode=${theme}]`);
+            var rpc = window.document.querySelector(`#chart-rpc > div[data-theme-mode=${theme}]`);
+            if (cvr !== null && rpc !== null) {
+                // cvr
+                cvr.classList.toggle("hidden");
+
+                // rpc
+                rpc.classList.toggle("hidden");
+            };
         });
     };
     
